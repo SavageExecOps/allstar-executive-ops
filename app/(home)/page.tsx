@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { SetSailIntro, SetSailPreload } from '@/components/SetSail';
 import { useData } from '@/components/DataProvider';
 import { HOME_LINES, HOME_TITLE } from '@/lib/lines';
-import { metrics } from '@/lib/tasks';
+import { filterView, metrics } from '@/lib/tasks';
 import { ctNow, fmtDate, TZ } from '@/lib/time';
 
 export default function Home() {
@@ -36,6 +36,7 @@ export default function Home() {
   const m = metrics(tasks);
   const stats: [number, string, string][] = [
     [m.today.length, 'due today', '/tasks?view=today'],
+    [filterView(tasks, 'week').length, 'this week', '/tasks?view=week'],
     [m.waiting.length, 'waiting on others', '/waiting'],
     [m.overdue.length, 'overdue', '/tasks?view=overdue'],
   ];
